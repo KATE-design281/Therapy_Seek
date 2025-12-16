@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Find a Therapist - TherapySeek{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Find a Therapist</h2>
+
+{% for therapist in therapists %}
+<div class="card p-3 mb-3 shadow-sm">
+
+    <h5 class="mb-1">
+        {{ therapist.get_full_name|default:therapist.username }}
+    </h5>
+
+    {% if therapist.specialties %}
+        <p class="mb-1">
+            <strong>Specialties:</strong> {{ therapist.specialties }}
+        </p>
+    {% endif %}
+
+    {% if therapist.location %}
+        <p class="mb-1">
+            <strong>Location:</strong> {{ therapist.location }}
+        </p>
+    {% endif %}
+
+    {% if therapist.languages_spoken %}
+        <p class="mb-1">
+            <strong>Languages:</strong> {{ therapist.languages_spoken }}
+        </p>
+    {% endif %}
+
+    {% if therapist.fees %}
+        <p class="mb-2"><strong>Fees:</strong> KES {{ therapist.fees }}</p>
+    {% endif %}
+
+    {% if therapist.session_types %}
+        <p class="mb-2"><strong>Session Types:</strong> {{ therapist.session_types }}</p>
+    {% endif %}
+
+    {% if therapist.availability %}
+        <p class="mb-2"><strong>Availability:</strong> {{ therapist.availability }}</p>
+    {% endif %}
+
+    {% if therapist.license_number %}
+        <p class="mb-2"><strong>License Number:</strong> {{ therapist.license_number }}</p>
+    {% endif %}
+
+    {% if therapist.contact_info %}
+        <p class="mb-2"><strong>Contact Info:</strong> {{ therapist.contact_info }}</p>
+    {% endif %}
+
+    {% if therapist.insurance_accepted %}
+        <p class="mb-2"><strong>Insurance Accepted:</strong> {{ therapist.insurance_accepted }}</p>
+    {% endif %}
+
+    <form action="{% url 'client:request_session' therapist.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success btn-sm">
+            Request Session
+        </button>
+    </form>
+
+</div>
+{% empty %}
+<p class="text-muted">No therapists available at the moment.</p>
+{% endfor %}
+
+{% endblock %}
+

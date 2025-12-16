@@ -1,0 +1,128 @@
+/* ===== GENERAL ===== */
+body {
+    margin: 0;
+    padding-top: 56px; /* navbar height */
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 220px;
+    height: calc(100vh - 56px);
+    background-color: #000;
+    padding-top: 20px;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.sidebar.hidden {
+    transform: translateX(-100%);
+}
+
+.sidebar a {
+    color: #ffffff;
+    padding: 12px 20px;
+    display: block;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.sidebar a i {
+    margin-right: 10px;
+}
+
+.sidebar a:hover {
+    background-color: #1c1c1c;
+    border-left: 4px solid #0d6efd;
+}
+
+/* ===== SIDEBAR TOGGLE BUTTON ===== */
+.sidebar-toggle {
+    position: absolute;
+    top: 10px; /* slightly below navbar */
+    right: -30px; /* just outside the sidebar */
+    z-index: 1100;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    text-align: center;
+    border-radius: 4px;
+    border: 1px solid #0d6efd;
+    background-color: #0d6efd;
+    color: #fff;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: left 0.3s ease;
+    display:flex;
+    align-items:center;
+}
+
+.sidebar-toggle:hover {
+    background-color: #0b5ed7;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    margin-left: 220px;
+    padding: 25px;
+    transition: margin-left 0.3s ease;
+}
+
+.main-content.full {
+    margin-left: 0;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    margin-left: 220px;
+    transition: margin-left 0.3s ease;
+}
+
+footer.full {
+    margin-left: 0;
+}
+
+/* ===== CARDS ===== */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ===== BUTTONS ===== */
+.btn-success {
+    border-radius: 25px;
+    padding: 6px 18px;
+}
+
+/* ===== USER BADGES ===== */
+.user-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.therapist-badge {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.client-badge {
+    background-color: #0dcaf0;
+    color: #000;
+}
+
+.admin-badge {
+    background-color: #198754;
+    color: #fff;
+}
+
+/* ===== TOGGLE BUTTON POSITION DYNAMIC ===== */
+.sidebar.hidden + .sidebar-toggle {
+    left: 10px;
+}

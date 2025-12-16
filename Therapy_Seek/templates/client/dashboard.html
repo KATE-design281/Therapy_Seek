@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Client Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Client Dashboard</h2>
+
+<div class="row">
+    <!-- Find Therapist -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>Find Therapist</h5>
+            <a class="btn btn-primary" href="{% url 'client:find_therapist' %}">Search</a>
+        </div>
+    </div>
+
+    <!-- My Sessions -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>My Sessions</h5>
+            <p>{{ upcoming_sessions_count }} upcoming</p>
+            <a class="btn btn-secondary" href="{% url 'client:my_sessions' %}">View</a>
+        </div>
+    </div>
+</div>
+
+<!-- Optional: list upcoming sessions -->
+{% if upcoming_sessions_count > 0 %}
+<div class="mt-4">
+    <h5>Upcoming Sessions</h5>
+    {% for session in upcoming_sessions %}
+        <div class="card p-2 mb-2 shadow-sm">
+            <p><strong>Therapist:</strong> {{ session.therapist.username }}</p>
+            <p><strong>Date & Time:</strong> {{ session.scheduled_at|date:"M d, Y H:i" }}</p>
+            <p><strong>Status:</strong> {{ session.status }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted mt-3">You have no upcoming sessions.</p>
+{% endif %}
+
+{% endblock %}
+
+

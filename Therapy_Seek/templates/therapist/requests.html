@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">New Client Requests</h2>
+
+{% if session_requests %}
+    {% for req in session_requests %}
+        <div class="card p-3 mb-3">
+            <h5>{{ req.client.get_full_name|default:req.client.username }}</h5>
+
+            {% if req.reason %}
+                <p>{{ req.reason }}</p>
+            {% endif %}
+
+            <p>
+                <strong>Status:</strong>
+                <span class="badge bg-warning text-dark">
+                    {{ req.status }}
+                </span>
+            </p>
+
+            <div class="mt-2">
+                <form method="post" action="{% url 'therapist:accept_request' req.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button class="btn btn-success btn-sm">Accept</button>
+                </form>
+
+                <form method="post" action="{% url 'therapist:reject_request' req.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button class="btn btn-danger btn-sm">Reject</button>
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="text-muted">No new client requests.</p>
+{% endif %}
+
+{% endblock %}

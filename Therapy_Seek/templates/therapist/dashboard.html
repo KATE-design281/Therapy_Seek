@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Therapist Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Therapist Dashboard</h2>
+
+<div class="row">
+    <!-- New Client Requests -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>New Client Requests</h5>
+            <p>{{ pending_requests_count }} pending</p>
+            <a href="{% url 'therapist:requests' %}" class="btn btn-primary">View Requests</a>
+        </div>
+    </div>
+
+    <!-- My Clients -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>My Clients</h5>
+            <a href="{% url 'therapist:clients' %}" class="btn btn-secondary">View Clients</a>
+        </div>
+    </div>
+</div>
+
+<!-- Optional: list recent pending requests -->
+{% if pending_requests_count > 0 %}
+<div class="mt-4">
+    <h5>Recent Pending Requests</h5>
+    {% for req in pending_requests %}
+        <div class="card p-2 mb-2 shadow-sm">
+            <p><strong>Client:</strong> {{ req.client.username }}</p>
+            <p><strong>Requested on:</strong> {{ req.created_at|date:"M d, Y H:i" }}</p>
+            <p><strong>Status:</strong> {{ req.status }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted mt-3">No pending client requests at the moment.</p>
+{% endif %}
+
+{% endblock %}
+

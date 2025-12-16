@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}My Clients - TherapySeek{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">My Clients</h2>
+
+{% if clients %}
+    {% for client in clients %}
+        <div class="card p-3 mb-3">
+            <h5>{{ client.get_full_name|default:client.username }}</h5>
+            <p>Email: {{ client.email }}</p>
+            <p>Phone: {{ client.contact_info|default:"N/A" }}</p>
+            <!-- Add more client info here if needed -->
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="text-muted">You have not accepted any clients yet.</p>
+{% endif %}
+
+{% endblock %}
+

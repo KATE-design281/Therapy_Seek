@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Processing Payment - TherapySeek{% endblock %}
+
+{% block content %}
+<style>
+.spinner {
+    border: 16px solid #f3f3f3;
+    border-top: 16px solid #3498db;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    animation: spin 2s linear infinite;
+    margin: 50px auto;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+
+<div class="text-center">
+    <div class="spinner"></div>
+    <h3>A pop-up has appeared on your phone. We are processing your payment...</h3>
+    <p id="status-message">Please wait while we check your transaction status.</p>
+    <p id="countdown"></p>
+</div>
+
+<script>
+const transactionId = "{{ transaction_id }}";
+const CHECK_STATUS_URL = `/mediampesa/check-status/${transactionId}/`;
+
+let retryCount = 0;
+const maxRetries = 12; // retry for 1 minute (12 × 5s)
+let countdown = 5; // countdown between each poll
+const statusMessage = document.getElementById("status-message");
+const countdownEl = document.getElementById("countdown");
+
+function pollStatus() {
+    fetch(CHECK_STATUS_URL)
+        .then(response => response.json())
+        .then(data => {
+            console.log("Status response:", data);
+
+            if (data.status === "Success") {
+                statusMessage.textContent = "Payment Successful! Redirecting...";
+                window.location.href = "{% url 'mediampesa:payment_success' %}";
+            } else if (data.status === "Failed") {
+                statusMessage.textContent = "Payment Failed! Redirecting...";
+                window.location.href = "{% url 'mediampesa:payment_failed' %}";
+            } else if (data.status === "Cancelled") {
+                statusMessage.textContent = "Transaction Cancelled! Redirecting...";
+                window.location.href = "{% url 'mediampesa:payment_cancelled' %}";
+            } else {
+                statusMessage.textContent = "Transaction still being processed...";
+            }
+        })
+        .catch(err => {
+            retryCount++;
+            console.error("Error checking transaction status:", err);
+            statusMessage.textContent = `Error checking transaction status. Retrying... (${retryCount}/${maxRetries})`;
+        });
+}
+
+// Initial poll
+pollStatus();
+
+// Poll every 5 seconds
+let pollInterval = setInterval(() => {
+    retryCount++;
+    if (retryCount > maxRetries) {
+        clearInterval(pollInterval);
+        countdownEl.textContent = "";
+        statusMessage.textContent = "Unable to confirm payment status. Please try again later.";
+        return;
+    }
+    pollStatus();
+}, 5000);
+
+// Countdown display
+let countdownInterval = setInterval(() => {
+    countdown--;
+    countdownEl.textContent = `Next status check in ${countdown} seconds...`;
+    if (countdown <= 0) {
+        countdown = 5;
+    }
+}, 1000);
+
+</script>
+{% endblock %}
+

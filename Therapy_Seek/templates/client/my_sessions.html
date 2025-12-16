@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}My Sessions - TherapySeek{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">My Sessions</h2>
+
+{% if session_requests %}
+    <div class="list-group">
+        {% for session in session_requests %}
+            <div class="list-group-item mb-2 d-flex justify-content-between align-items-start">
+                <div>
+                    <h5>Therapist: {{ session.therapist.first_name }} {{ session.therapist.last_name }}</h5>
+                    <p>Status: 
+                        {% if session.status == 'Pending' %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% elif session.status == 'Accepted' %}
+                            <span class="badge bg-success">Accepted</span>
+                        {% elif session.status == 'Rejected' %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% elif session.status == 'Cancelled' %}
+                            <span class="badge bg-secondary">Cancelled</span>
+                        {% endif %}
+                    </p>
+                    <small class="text-muted">Requested on: {{ session.created_at|date:"M d, Y H:i" }}</small>
+                </div>
+
+                {% if session.status == 'Pending' %}
+                <form method="post" action="{% url 'client:cancel_request' session.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        <i class="fas fa-times"></i> Cancel Request
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="text-muted">You have no session requests yet.</p>
+{% endif %}
+
+{% endblock %}
